@@ -12,5 +12,5 @@ async def test_users_get_registered_date(pxolly_api: PxollyAPI) -> None:
 
 @pytest.mark.asyncio
 async def test_users_get_sticker_packs(pxolly_api: PxollyAPI) -> None:
-    result = await pxolly_api.users.get_sticker_packs("733772362", max_count=30)
+    result = await pxolly_api.users.get_sticker_packs(733772362, max_count=30)
     assert isinstance(result, GetUserStickerPacks)
