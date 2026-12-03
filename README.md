@@ -1,5 +1,5 @@
 # PxollyAPI
-Библиотека для взаимодействия с API чат менеджера [Pxolly](https://pxolly.ru)
+Библиотека для взаимодействия с API чат менеджера [Pxolly](https://vk.ru/pxolly)
 
 ## Использование
 Пример получения информации об аккаунте
@@ -20,9 +20,9 @@ async def main() -> None:
     finally:
         await api.close()
 
+
 if __name__ == "__main__":
     asyncio.run(main())
-
 ```
 Также можно использовать клиент через контекстный менеджер
 
@@ -41,6 +41,7 @@ async def main() -> None:
         except PxollyException as exc:
             print("Ошибка", exc)
 
+
 if __name__ == "__main__":
     asyncio.run(main())
 ```
@@ -50,7 +51,7 @@ if __name__ == "__main__":
 # Вместо
 result = await api.account.get_info()
 
-# Используем 
+# Используем
 result = await api.method("account.getInfo")
 ```
 
