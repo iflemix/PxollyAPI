@@ -47,4 +47,5 @@ class PxollyRequester:
         return await self.method("execute", params)
 
     async def close(self) -> None:
-        await self.http_client.aclose()
+        if self.http_client:
+            await self.http_client.aclose()
