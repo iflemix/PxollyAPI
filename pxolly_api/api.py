@@ -1,6 +1,6 @@
 from functools import cached_property
 from types import TracebackType
-from typing import Any
+from typing import Any, Self
 
 import httpx
 
@@ -57,7 +57,7 @@ class PxollyAPI:
         """Категория методов для работы с утилитами"""
         return UtilsCategory(self.requester)
 
-    async def __aenter__(self) -> "PxollyAPI":
+    async def __aenter__(self) -> Self:
         return self
 
     async def __aexit__(self, type: type[BaseException], value: BaseException, traceback: TracebackType) -> None:
