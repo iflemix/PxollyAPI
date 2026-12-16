@@ -20,3 +20,19 @@ async def pxolly_api() -> AsyncGenerator[PxollyAPI, None]:
 
     async with PxollyAPI(token=token) as api:
         yield api
+
+
+@pytest_asyncio.fixture()
+async def pxolly_chat_id() -> str:
+    chat_id = os.getenv("PXOLLY_CHAT_ID")
+    if not chat_id:
+        raise ValueError("Not PXOLLY_CHAT_ID in .env file")
+    return chat_id
+
+
+@pytest_asyncio.fixture()
+async def pxolly_chat_member_id() -> str:
+    chat_member_id = os.getenv("PXOLLY_CHAT_MEMBER_ID")
+    if not chat_member_id:
+        raise ValueError("Not PXOLLY_CHAT_MEMBER_ID in .env file")
+    return chat_member_id

@@ -6,24 +6,24 @@ from pxolly_api.models.chats import ChatGetMembers, ChatGetMembersById, ChatGetR
 
 
 @pytest.mark.asyncio
-async def test_chats_get_by_id(pxolly_api: PxollyAPI) -> None:
-    result = await pxolly_api.chats.get_by_id("eEEAa", "role")
+async def test_chats_get_by_id(pxolly_api: PxollyAPI, pxolly_chat_id: str) -> None:
+    result = await pxolly_api.chats.get_by_id(pxolly_chat_id, "roles")
     assert isinstance(result, ChatsGetByID)
 
 
 @pytest.mark.asyncio
-async def test_chats_get_roles(pxolly_api: PxollyAPI) -> None:
-    result = await pxolly_api.chats.get_roles("eEEAa")
+async def test_chats_get_roles(pxolly_api: PxollyAPI, pxolly_chat_id: str) -> None:
+    result = await pxolly_api.chats.get_roles(pxolly_chat_id)
     assert isinstance(result, ChatGetRoles)
 
 
 @pytest.mark.asyncio
-async def test_chats_get_members(pxolly_api: PxollyAPI) -> None:
-    result = await pxolly_api.chats.get_members("eEEAa", 100, 0, ChatMemberFilter.ALL)
+async def test_chats_get_members(pxolly_api: PxollyAPI, pxolly_chat_id: str) -> None:
+    result = await pxolly_api.chats.get_members(pxolly_chat_id, 100, 0, ChatMemberFilter.ALL)
     assert isinstance(result, ChatGetMembers)
 
 
 @pytest.mark.asyncio
-async def test_chats_get_members_by_id(pxolly_api: PxollyAPI) -> None:
-    result = await pxolly_api.chats.get_members_by_id("eEEAa", "7337723623")
+async def test_chats_get_members_by_id(pxolly_api: PxollyAPI, pxolly_chat_id, pxolly_chat_member_id: str) -> None:
+    result = await pxolly_api.chats.get_members_by_id(pxolly_chat_id, pxolly_chat_member_id)
     assert isinstance(result, ChatGetMembersById)
