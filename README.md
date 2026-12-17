@@ -1,6 +1,17 @@
 # PxollyAPI
 Библиотека для взаимодействия с API чат менеджера [Pxolly](https://vk.ru/pxolly)
 
+## Установка
+С Pypi
+```
+pip install pxollyapi
+```
+С Github
+```
+pip install git+https://github.com/iflemix/PxollyAPI.git
+```
+
+
 ## Использование
 Пример получения информации об аккаунте
 ```python
