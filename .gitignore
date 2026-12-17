@@ -18,3 +18,7 @@ venv.bak/
 
 # Tests
 .pytest_cache/
+
+# Package
+dist/
+*.egg-info
