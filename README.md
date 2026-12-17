@@ -2,11 +2,11 @@
 Библиотека для взаимодействия с API чат менеджера [Pxolly](https://vk.ru/pxolly)
 
 ## Установка
-С Pypi
+PyPI
 ```
 pip install pxollyapi
 ```
-С Github
+GitHub
 ```
 pip install git+https://github.com/iflemix/PxollyAPI.git
 ```
